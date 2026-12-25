@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarketHub — Shop Online</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; color: #202a35; background: #f2f4f7; }
+    header { background: #172b3a; color: white; }
+    .topbar { display: flex; align-items: center; gap: 20px; padding: 14px 5%; }
+    .brand { color: #fff; font-size: 24px; font-weight: bold; text-decoration: none; white-space: nowrap; }
+    .search { display: flex; flex: 1; }
+    .search input { width: 100%; padding: 12px; border: 0; border-radius: 5px 0 0 5px; font-size: 15px; }
+    .search button { padding: 0 18px; border: 0; border-radius: 0 5px 5px 0; background: #f2ae45; cursor: pointer; }
+    .cart { color: white; text-decoration: none; white-space: nowrap; }
+    nav { padding: 10px 5%; background: #254257; }
+    nav a { color: white; text-decoration: none; margin-right: 22px; font-size: 14px; }
+    main { max-width: 1200px; margin: 24px auto; padding: 0 18px; }
+    .hero { padding: 42px; border-radius: 10px; background: linear-gradient(110deg, #dceeff, #f8e6c6); }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(28px, 5vw, 44px); }
+    .hero p { margin: 0 0 20px; }
+    .hero a { display: inline-block; padding: 11px 16px; border-radius: 5px; background: #172b3a; color: white; text-decoration: none; }
+    h2 { margin: 28px 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+    .card { padding: 16px; border-radius: 8px; background: white; box-shadow: 0 2px 8px #172b3a12; }
+    .image { display: grid; place-items: center; height: 145px; margin-bottom: 12px; border-radius: 6px; background: #eef2f5; font-size: 58px; }
+    .card h3 { margin: 8px 0; font-size: 16px; }
+    .price { color: #a53d23; font-weight: bold; }
+    .card button { width: 100%; padding: 10px; border: 0; border-radius: 5px; background: #f2ae45; cursor: pointer; }
+    footer { margin-top: 40px; padding: 24px; background: #172b3a; color: white; text-align: center; }
+    @media (max-width: 600px) {
+      .topbar { flex-wrap: wrap; gap: 12px; }
+      .search { order: 3; flex-basis: 100%; }
+      nav { overflow-x: auto; white-space: nowrap; }
+      .hero { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="#">MarketHub</a>
+      <form class="search" onsubmit="event.preventDefault(); alert('Search: ' + this.query.value)">
+        <input name="query" type="search" placeholder="Search products..." aria-label="Search products">
+        <button type="submit">Search</button>
+      </form>
+      <a class="cart" href="#products">🛒 Cart (<span id="cart-count">0</span>)</a>
+    </div>
+    <nav>
+      <a href="#products">All</a>
+      <a href="#products">Electronics</a>
+      <a href="#products">Home</a>
+      <a href="#products">Fashion</a>
+      <a href="#products">Books</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Find something great.</h1>
+      <p>Everyday essentials, thoughtful gifts, and more—all in one place.</p>
+      <a href="#products">Explore products</a>
+    </section>
+
+    <h2 id="products">Popular picks</h2>
+    <section class="grid" aria-label="Popular products">
+      <article class="card">
+        <div class="image" aria-hidden="true">🎧</div>
+        <h3>Wireless Headphones</h3>
+        <p>Comfortable sound for every day.</p>
+        <p class="price">$49.99</p>
+        <button onclick="addToCart()">Add to cart</button>
+      </article>
+      <article class="card">
+        <div class="image" aria-hidden="true">⌚</div>
+        <h3>Everyday Smartwatch</h3>
+        <p>Keep your routine on track.</p>
+        <p class="price">$79.00</p>
+        <button onclick="addToCart()">Add to cart</button>
+      </article>
+      <article class="card">
+        <div class="image" aria-hidden="true">☕</div>
+        <h3>Ceramic Coffee Set</h3>
+        <p>A little upgrade to your mornings.</p>
+        <p class="price">$24.50</p>
+        <button onclick="addToCart()">Add to cart</button>
+      </article>
+      <article class="card">
+        <div class="image" aria-hidden="true">🎒</div>
+        <h3>Lightweight Daypack</h3>
+        <p>Room for the things you take along.</p>
+        <p class="price">$36.00</p>
+        <button onclick="addToCart()">Add to cart</button>
+      </article>
+    </section>
+  </main>
+
+  <footer>© 2026 MarketHub · Shop simply, shop happily.</footer>
+
+  <script>
+    let cartCount = 0;
+    function addToCart() {
+      document.getElementById("cart-count").textContent = ++cartCount;
+    }
+  </script>
+</body>
+</html>
